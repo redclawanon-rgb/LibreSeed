@@ -18,14 +18,38 @@ strongest existing components rather than reinvent them.**
 | Identity + discovery | **Nostr** | account system, index |
 | Local runtimes | **llama.cpp**, **Ollama**, **LM Studio** | runtime |
 
-## What is genuinely missing — and is therefore ours to build
+## CORRECTION (2026-08-17): our "what's missing" list was wrong
 
-1. **A manifest format** binding a model's identity to its bytes, publisher, and layer map.
-2. **A discovery layer** making models findable with no hub — signed Nostr events over plural relays.
-3. **A persistence policy** turning "someone has a copy" into "this will resolve in five years."
-4. **A bridge** handing verified weights to an inference runtime without a second download.
+The first version of this document claimed a manifest format and a discovery layer were
+missing and therefore ours to build. **We checked the code. Both already exist**, in the two
+projects we credit:
 
-That is the entire scope. Everything else belongs to someone else, is credited, and is depended on.
+| We claimed was missing | Actually already shipped |
+| --- | --- |
+| A signed manifest format | **Atlas [`docs/manifest-spec.md`](https://github.com/noemaai-labs/noema-atlas/blob/main/docs/manifest-spec.md) v1.0** — canonical JSON, Ed25519, self-verifying (publisher key embedded pre-canonicalization), with publisher identity, model metadata, license + a `redistribution` field, and the permitted fetch sources. Plus `crates/registry` for publishing and resolving them. |
+| A Nostr discovery layer | **Mesh LLM `crates/mesh-llm-host-runtime/src/network/nostr/`** — `discovery.rs`, `publish.rs`, `keys.rs`, `contracts.rs`, and `model_packs.rs`, with an integration test at `crates/mesh-client/tests/nostr_discovery.rs`. Nostr discovery of model packs is not a plan there; it is shipped code. |
+
+Leaving those claims up would have been the exact failure this document warns against — and
+worse, it would have implied we credited two projects without reading their code. Correcting it
+in place, visibly, rather than quietly editing history.
+
+## What is *actually* missing, after that correction
+
+The honest remaining gap is narrower than we first wrote, and we think it is more defensible:
+
+1. **Durability.** Atlas distributes; Mesh serves; **nobody archives.** There is no layer today
+   that turns "several people currently have this" into "this will still resolve in five years."
+   Filecoin deals, deal renewal, and redundancy accounting are genuinely unowned.
+2. **Cross-project interop.** Atlas manifests and Mesh model packs are two good formats that do
+   not know about each other. A model published for Atlas is not discoverable by a Mesh node, and
+   vice versa. Nothing bridges them.
+3. **Redundancy as a visible fact.** "How many *independent* seeders does this model have, and is
+   any of it durable?" is unanswerable today. A model with one seeder and no deal should not look
+   identical to a well-replicated one.
+
+**This narrower scope is proposed, not settled** — see the scope issue on the tracker. If a
+reader thinks even this is already solved somewhere, that is the single most valuable issue
+that could be filed against this repo.
 
 ## Why this framing matters
 

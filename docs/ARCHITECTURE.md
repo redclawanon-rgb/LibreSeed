@@ -21,14 +21,33 @@ integration debt over reimplementation debt.
 | Identity + discovery | **Nostr** | Signed events over replaceable relays, no accounts, no DNS, no central index. |
 | Local runtimes | **llama.cpp**, **Ollama**, **LM Studio** | The last mile is competitive and healthy. We should be invisible here. |
 
-**What is actually missing** — and therefore what LibreSeed is — is the connective tissue:
+**What is actually missing** is narrower than we first claimed, and the first version of this
+document got it wrong. See the correction below.
 
-1. A **manifest format** that binds a model's identity to its bytes, its publisher, and its layers.
-2. A **discovery layer** that makes models findable without a hub.
-3. A **persistence policy** that turns "someone has it" into "it will still be there in five years."
-4. A **bridge** that hands verified weights to an inference runtime without a second download.
+### Correction (2026-08-17)
 
-That is the whole project. Everything else is somebody else's, credited and depended upon.
+We originally listed "a manifest format" and "a discovery layer" as missing. We then read the
+code. Both exist:
+
+- **Atlas** ships a v1.0 signed manifest spec (`docs/manifest-spec.md`): canonical JSON, Ed25519,
+  self-verifying because the publisher key is embedded before canonicalization, carrying model
+  identity, license with an explicit `redistribution` field, and permitted fetch sources. It also
+  ships `crates/registry` to publish and resolve them.
+- **Mesh LLM** ships a full Nostr subsystem — `network/nostr/{discovery,publish,keys,contracts,model_packs}.rs`
+  with an integration test — including Nostr discovery of model packs.
+
+So the two things we said we would build are the two things our chosen collaborators had already
+built. That is an embarrassing error and it is corrected here rather than quietly.
+
+**What survives as genuinely unowned:**
+
+1. **Durability.** Distribution is solved; *archival* is not. Nothing turns "several peers have it now" into "this resolves in five years." Filecoin deals, renewal, and expiry warning are unowned.
+2. **Cross-format interop.** Atlas manifests and Mesh model packs are mutually invisible. A bridge that lets one be announced and resolved in the other's world is real work nobody is doing.
+3. **Redundancy as a visible, checkable fact.** Seeder counts and deal status surfaced honestly, so fragile models look fragile.
+
+Everything else in this document should be read against that narrower scope. Sections describing
+a LibreSeed-native manifest or discovery layer are **superseded** by the interop framing above and
+are being rewritten.
 
 ---
 

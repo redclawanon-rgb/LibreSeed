@@ -19,6 +19,19 @@ is provided by IPFS + Filecoin. Local-first by design.
 
 ---
 
+> ### ⚠️ Scope correction — 2026-08-17
+>
+> This repo's first draft claimed a signed manifest format and a Nostr discovery layer were
+> missing and therefore ours to build. **We then read the code of the two projects we credit.
+> Both already exist**: [Atlas ships a v1.0 signed manifest spec](https://github.com/noemaai-labs/noema-atlas/blob/main/docs/manifest-spec.md)
+> plus a registry, and Mesh LLM ships a full Nostr subsystem including model-pack discovery.
+>
+> The remaining gap is narrower and, we think, better: **durability** (nobody archives),
+> **cross-format interop** (Atlas manifests and Mesh model packs are mutually invisible), and
+> **redundancy as a visible fact**. See [`PROJECT.md`](./PROJECT.md) and the scope issue.
+> Sections below still describing a LibreSeed-native manifest or discovery layer are superseded
+> and being rewritten.
+
 ## The problem, and what we do about it
 
 Open-weight models are only "open" for as long as somebody keeps hosting them. Today that
