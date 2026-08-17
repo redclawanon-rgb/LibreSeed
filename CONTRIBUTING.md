@@ -21,7 +21,7 @@ available.
 ## Getting started with code
 
 The CLI does not exist yet — the skeleton issue is deliberately unclaimed so a contributor can
-set its shape. The Nostr schema and the catalog generator are both buildable **independently of
+set its shape. The Nostr schema and the catalog generator can both be developed independently of
 the client**, so you don't need to wait for it.
 
 1. Comment on the issue before starting substantial work, so effort isn't duplicated.
