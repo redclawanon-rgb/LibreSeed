@@ -1,0 +1,43 @@
+name: Feature request
+description: Propose a capability or change
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve
+      description: Describe the problem, not the solution. Solutions without a stated problem are hard to evaluate.
+    validations:
+      required: true
+  - type: dropdown
+    id: layer
+    attributes:
+      label: Which layer
+      options:
+        - Storage (IPFS / Filecoin / BitTorrent / iroh)
+        - Discovery (Nostr)
+        - Client (CLI)
+        - Catalog
+        - Inference Bridge (Mesh LLM / llama.cpp / Ollama)
+        - Cross-cutting / unsure
+    validations:
+      required: true
+  - type: textarea
+    id: existing
+    attributes:
+      label: Does something already do this?
+      description: |
+        We integrate rather than reimplement. If IPFS, Nostr, Noema Atlas, or Mesh LLM already
+        solves this, say so — the issue then becomes an integration task, which is better.
+    validations:
+      required: false
+  - type: checkboxes
+    id: principles
+    attributes:
+      label: Design principles
+      description: See CONTRIBUTING.md. Tick any this proposal would violate — that's fine, but it needs arguing for.
+      options:
+        - label: Would require a central server
+        - label: Would allow unverified bytes to be usable
+        - label: Would introduce a non-archivable format
+        - label: None of these

@@ -1,0 +1,31 @@
+name: Design question / architecture disagreement
+description: Argue with a design decision — currently the highest-value contribution
+labels: ["design", "help wanted"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        LibreSeed is pre-alpha, so the decisions hardest to reverse are being made now. Telling us
+        we're wrong is a contribution. Please read `docs/ARCHITECTURE.md` first, especially §3
+        (what we're not building) and §4 (open problems).
+  - type: textarea
+    id: decision
+    attributes:
+      label: Which decision
+      description: Quote or link the part of the architecture you're challenging.
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it's wrong
+      description: What breaks, or what does it cost us, that we haven't accounted for?
+    validations:
+      required: true
+  - type: textarea
+    id: alternative
+    attributes:
+      label: What you'd do instead
+      description: Optional. "I don't know, but this is wrong" is still a legitimate issue.
+    validations:
+      required: false
