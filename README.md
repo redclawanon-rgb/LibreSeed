@@ -117,7 +117,7 @@ Five layers, each replaceable, none owned by anyone:
 | --- | --- | --- |
 | **Storage** | Content-addressed bytes and long-term durability | IPFS, Filecoin, BitTorrent, iroh |
 | **Discovery** | Announce and find models without a central index | Nostr relays, signed events |
-| **Client** | Resolve a name → manifest → verified bytes on disk | Rust/Go CLI (TBD, see [#4](../../issues)) |
+| **Client** | Resolve a name → manifest → verified bytes on disk | Rust/Go CLI (TBD, see [#4](../../issues/4)) |
 | **Catalog** | Human-browsable, reproducible, statically hostable index | Generated from relay events |
 | **Inference Bridge** | Hand verified weights to a runtime | Mesh LLM, llama.cpp, Ollama, LM Studio |
 
@@ -134,7 +134,7 @@ are explicitly *not* building.
 
 ## Quick start
 
-> **Pre-alpha.** The CLI does not exist yet — [issue #4](../../issues) is the skeleton, and it is
+> **Pre-alpha.** The CLI does not exist yet — [issue #4](../../issues/4) is the skeleton, and it is
 > a great first contribution. The commands below are the target interface, published early so the
 > design can be argued with before it is written.
 
@@ -166,21 +166,21 @@ libreseed pin bafybei... --duration 540d
 ```
 
 **Contributing does not require any of this to exist.** The Nostr event schema
-([#1](../../issues)) and the catalog generator ([#3](../../issues)) can be built and tested
+([#1](../../issues/1)) and the catalog generator ([#3](../../issues/3)) can be built and tested
 independently of the client.
 
 ## Roadmap
 
 ### Phase 1 — Core distribution + Nostr discovery
 - [ ] Model manifest format (content-addressed, signed, versioned)
-- [ ] Nostr event schema for manifests and seeder announcements ([#1](../../issues))
-- [ ] CLI skeleton: `search`, `info`, `get`, `verify` ([#4](../../issues))
+- [ ] Nostr event schema for manifests and seeder announcements ([#1](../../issues/1))
+- [ ] CLI skeleton: `search`, `info`, `get`, `verify` ([#4](../../issues/4))
 - [ ] IPFS add/fetch with fail-closed verification
 - [ ] Reference relay set + a documented "run your own" path
 
 ### Phase 2 — Filecoin pinning + catalog
-- [ ] Filecoin pinning helper and deal-status tracking ([#2](../../issues))
-- [ ] Static catalog generator — reproducible, statically hostable ([#3](../../issues))
+- [ ] Filecoin pinning helper and deal-status tracking ([#2](../../issues/2))
+- [ ] Static catalog generator — reproducible, statically hostable ([#3](../../issues/3))
 - [ ] Publisher identity, key rotation, and revocation events
 - [ ] Redundancy metrics: how many independent seeders does a model actually have?
 
@@ -204,11 +204,11 @@ Labelled starting points:
 
 | Issue | Good for |
 | --- | --- |
-| [Nostr event schema for model manifests](../../issues) | Nostr/protocol people; no Rust needed |
-| [Filecoin pinning helper](../../issues) | Filecoin/web3 storage experience |
-| [Static catalog generator](../../issues) | Frontend/SSG; fully independent of the CLI |
-| [CLI skeleton](../../issues) | Rust or Go; sets the shape of everything else |
-| [Documentation improvements](../../issues) | Anyone — genuinely, including "this paragraph is confusing" |
+| [Nostr event schema for model manifests](../../issues/1) | Nostr/protocol people; no Rust needed |
+| [Filecoin pinning helper](../../issues/2) | Filecoin/web3 storage experience |
+| [Static catalog generator](../../issues/3) | Frontend/SSG; fully independent of the CLI |
+| [CLI skeleton](../../issues/4) | Rust or Go; sets the shape of everything else |
+| [Documentation improvements](../../issues/5) | Anyone — genuinely, including "this paragraph is confusing" |
 
 Read [`CONTRIBUTING.md`](./CONTRIBUTING.md) first. Be aware of
 [`CODE_OF_CONDUCT.md`](./CODE_OF_CONDUCT.md). For anything security-sensitive, follow
